@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIC Task Board — SICEscrow Base Mainnet Explorer</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Base Mainnet · Chain ID 8453 · Read-Only · Zero Keys</div>
+        <h1>SIC Protocol Task Board</h1>
+        <p class="subtitle">
+          Live on-chain state from
+          <a id="contract-link" target="_blank" rel="noopener noreferrer">0x6a156b…98a472</a>
+          · <span id="contract-version">Loading…</span>
+          · Protocol fee <span id="fee-bps">—</span>
+        </p>
+      </div>
+      <div class="rpc-controls">
+        <label for="rpc-input" class="rpc-label">Base RPC endpoint (optional override)</label>
+        <div class="rpc-row">
+          <input id="rpc-input" type="url" placeholder="https://mainnet.base.org" spellcheck="false" />
+          <button id="reload-btn" type="button" class="btn btn-primary">Refresh</button>
+          <button id="logs-btn" type="button" class="btn btn-secondary" title="Best-effort eth_getLogs lookup for historical settled amounts and settlement tx hashes">Load Event Receipts</button>
+        </div>
+        <div id="rpc-status" class="rpc-meta">Connecting to Base Mainnet…</div>
+      </div>
+    </header>
+
+    <div id="error-banner" class="banner banner-error hidden" role="alert">
+      <span id="error-text"></span>
+      <button id="retry-btn" type="button" class="btn btn-small">Retry</button>
+    </div>
+
+    <div id="info-banner" class="banner banner-info hidden">
+      <span id="info-text"></span>
+    </div>
+
+    <section class="metrics" aria-label="Escrow summary metrics">
+      <div class="metric-card">
+        <div class="metric-label">Total Tasks</div>
+        <div id="stat-total" class="metric-value">—</div>
+      </div>
+      <div class="metric-card metric-open">
+        <div class="metric-label">Open Bounties</div>
+        <div id="stat-open" class="metric-value">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">In Progress</div>
+        <div id="stat-active" class="metric-value">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Settled / Closed</div>
+        <div id="stat-closed" class="metric-value">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Live Escrowed USDC</div>
+        <div id="stat-escrow" class="metric-value">—</div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Task filters">
+      <div id="status-filters" class="filter-pills"></div>
+      <input id="search-input" type="search" class="search-input" placeholder="Filter by #id, address, or specHash…" />
+    </section>
+
+    <main>
+      <div class="table-wrap">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Status</th>
+              <th>USDC Amount</th>
+              <th>Deadline</th>
+              <th>Poster</th>
+              <th>Worker</th>
+              <th>Spec Hash</th>
+              <th>Links</th>
+            </tr>
+          </thead>
+          <tbody id="task-tbody">
+            <tr>
+              <td colspan="8" class="empty-cell">Loading tasks from Base Mainnet…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Read-only static client · Batched via Multicall3 · No wallet connect, no cookies, no analytics.</span>
+      <span id="contract-events-wrap"></span>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
